@@ -9,17 +9,9 @@
 - In this example we've use a few images from the PANDA Radboud dataset:
 ![Screenshot_1672](https://user-images.githubusercontent.com/43611111/166731138-645a29d6-5bdc-46c0-a0cd-01ba0868c408.png)
 
-- Annotations can be imported by using the same script as we'll use later to import downsampled WSI prediciton tifs from DeepMIB, which can be found in the NoCodeSeg repository: https://github.com/andreped/NoCodeSeg/blob/main/source/importStitchedTIFfromMIB.groovy
+- Annotations can be imported by using the same script as we'll use later to import downsampled WSI prediciton tifs from DeepMIB, which can be found in the NoCodeSeg repository (created by @andreped): https://github.com/andreped/NoCodeSeg/blob/main/source/importStitchedTIFfromMIB.groovy
 
-Remember to chose the "FastPathology" setting so that the script does not expect "Labels_" before each file name:
-```
-def masksPath = "G:/DeepMIBprojects/PANDA/4_Results_Predict_10_PANDA_WSIs_multiclass_demo_040522/Testset_10_WSIs_040522/Masks_full_resolution/"
-def downsample = 1.0;
-def extension = ".tif"
-def classNames = ["Stroma", "Benign", "Gleason3", "Gleason4", "Gleason5"]  // example class names, for single class use ["Benign"]
-boolean fromFP = true  // if predictions are stored in a FP-like manner (two-level folder structure = true)
-boolean fromMIB = false  // if predictions are from MIB, they will need to be renamed adding "labels_"
-```
+- You will have to add a "Labels_" term before each file name (e. g. by using BulkRenameUtility, see below) or remove that term from a bit further down the script. The image below is slightly inaccurate at FastPathology is set to true, this should be "false", and DeepMIB set to "true": 
 ![Screenshot_1685](https://user-images.githubusercontent.com/43611111/166806657-8075fdfe-e3c2-46f4-a41a-181a990d2b7f.png)
 
 - Say we've already trained a deep segmentation network in DeepMIB from the PANDA dataset, by exporting tiles from QuPath and training in DeepMIB, as described here in this tutorial: https://youtu.be/9dTfUwnL6zY
@@ -104,4 +96,4 @@ if (path != null) {
 
 - That's it. You've now predicted WSIs with a multiclass deep segmentation network in DeepMIB from downsampled WSIs exported from QuPath, and imported the multiclass predictions into QuPath, all without patch generation. You're now ready to correct your predictions in QuPath and expand your dataset further through this active learning process.
 
-- The multiclass supported import script below was created by @andreped
+- The multiclass supported import script above was created by @andreped
