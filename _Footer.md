@@ -1,0 +1,1 @@
+![:)](https://github.com/andreped/NoCodeSeg/blob/master/data/figures/merged-demos.gif?raw=true)
