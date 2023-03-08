@@ -79,19 +79,24 @@ if (path != null) {
 - We'll set this as the prediction folder in DeepMIB and create a "4_Results...." folder which will contain the tif files from the predictions.
 ![Screenshot_1675](https://user-images.githubusercontent.com/43611111/166795740-10c65747-2620-44b7-8506-764313a7adac.png)
 
-- We'll set the output from the prediction to TIF compressed format and also tick the "bigimage mode" (this prevents overloading the GPU when predictiing on larger image files). 
+- We'll set the output from the prediction to TIF compressed format and also tick the "bigimage mode" (this prevents overloading the GPU when predictiing on larger image files).
+
 ![Screenshot_1678](https://user-images.githubusercontent.com/43611111/166798418-7b174b89-0648-4d62-9b06-c719b5137dae.png)
 
 - The resultant tifs can now be found here after pressing "Predict":
+
 ![Screenshot_1684](https://user-images.githubusercontent.com/43611111/166802590-f6e689c0-e6b6-4fe5-ab44-c56c0508c24e.png)
 
 - For this demo I've use jpg converted from the original tiff images in the PANDA dataset to save some disk space. The ".jpg" is included in the filename for some reason after the rendering export from Qupath, so we'll remove ".jpg" from the filename in BulkRenameUtility (https://www.bulkrenameutility.co.uk/):
+
 ![Screenshot_1681](https://user-images.githubusercontent.com/43611111/166802852-707d1cc3-36cd-4fd9-8482-9f40fb149641.png)
 
 - We'll also copy the path to the "ResultsModels" folder in our DeepMIB project directory and change the slashes in Notepad first:
+
 ![Screenshot_1680](https://user-images.githubusercontent.com/43611111/166803449-e44a6699-565e-423e-9c81-56c3a75b1fed.png)
 
 - Now we're ready to import the WSI-predictions into QuPath - just copy the path to the "ResultsModels" folder into the script from above and run in batch mode for all the images you've predicted in DeepMIB (script can be found here: https://github.com/andreped/NoCodeSeg/blob/main/source/importStitchedTIFfromMIB.groovy)
+
 ![Screenshot_1683](https://user-images.githubusercontent.com/43611111/166803788-b73705ae-b66e-46dc-8be9-ef888a37369d.png)
 
 - That's it. You've now predicted WSIs with a multiclass deep segmentation network in DeepMIB from downsampled WSIs exported from QuPath, and imported the multiclass predictions into QuPath, all without patch generation. You're now ready to correct your predictions in QuPath and expand your dataset further through this active learning process.
